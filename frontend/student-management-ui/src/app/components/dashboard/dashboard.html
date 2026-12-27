@@ -1,0 +1,48 @@
+<div class="dashboard-container">
+
+  <header class="dashboard-header">
+    <h1>Student Management System</h1>
+    <p>Manage student records easily</p>
+  </header>
+
+  <div class="stats-card">
+    <h2>Total Students</h2>
+    <h1>{{ students.length }}</h1>
+  </div>
+
+  <div
+    class="message"
+    *ngIf="message"
+    [class.error]="message.startsWith('Error')">
+    {{ message }}
+  </div>
+
+  <section class="form-section">
+
+    <app-student-form
+      [student]="currentStudent"
+      (save)="saveStudent($event)">
+    </app-student-form>
+
+  </section>
+
+  <section class="list-section">
+
+    <h2>Search Students</h2>
+
+    <input
+      type="text"
+      placeholder="Search by name, email or course"
+      [(ngModel)]="searchText"
+      (input)="searchStudents()"
+      class="search-input">
+
+    <app-student-list
+      [students]="filteredStudents"
+      (edit)="editStudent($event)"
+      (delete)="deleteStudent($event)">
+    </app-student-list>
+
+  </section>
+
+</div>

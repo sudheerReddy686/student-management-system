@@ -1,0 +1,69 @@
+<div class="form-container">
+
+  <h2>{{ student.id === 0 ? 'Add Student' : 'Edit Student' }}</h2>
+
+  <form #studentForm="ngForm" (ngSubmit)="submitForm()">
+
+    <label>Full Name</label>
+    <input
+      type="text"
+      name="fullName"
+      [(ngModel)]="student.fullName"
+      required
+      minlength="2"
+      #fullName="ngModel"
+      placeholder="Enter full name">
+
+    <small *ngIf="fullName.invalid && fullName.touched">
+      Name must contain at least 2 characters.
+    </small>
+
+    <label>Email</label>
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="student.email"
+      required
+      email
+      #email="ngModel"
+      placeholder="Enter email">
+
+    <small *ngIf="email.invalid && email.touched">
+      Enter a valid email address.
+    </small>
+
+    <label>Course</label>
+    <select
+      name="course"
+      [(ngModel)]="student.course"
+      required>
+
+      <option value="">Select Course</option>
+      <option value="Java">Java</option>
+      <option value="Python">Python</option>
+      <option value="Angular">Angular</option>
+      <option value="Data Engineering">Data Engineering</option>
+
+    </select>
+
+    <label>Age</label>
+    <input
+      type="number"
+      name="age"
+      [(ngModel)]="student.age"
+      required
+      min="16"
+      max="100"
+      #age="ngModel">
+
+    <small *ngIf="age.invalid && age.touched">
+      Age must be between 16 and 100.
+    </small>
+
+    <button type="submit" [disabled]="studentForm.invalid">
+      {{ student.id === 0 ? 'Add Student' : 'Update Student' }}
+    </button>
+
+  </form>
+
+</div>
